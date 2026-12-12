@@ -965,12 +965,30 @@ public class BasicArrayUtil {
     }
 
     public static <T> T[] extractColArray(T[][] data, int colNumber) {
-        T[] result = (T[]) Array.newInstance(data[0][0].getClass(), data[0].length);
+        T[] result = (T[]) Array.newInstance(data[0][0].getClass(), data.length);
         for (int i = 0; i < result.length; i++) {
             result[i] = data[i][colNumber];
         }
         return result;
     }
+
+    public static int[] extractColArray(int[][] data, int colNumber) {
+        int[] result = new int[data.length];
+        for (int i = 0; i < result.length; i++) {
+            result[i] = data[i][colNumber];
+        }
+        return result;
+    }
+
+    public static List<Integer> extractColArrayAsList(int[][] data, int colNumber) {
+        List<Integer> result = new ArrayList<>(data.length);
+        for (int i = 0; i < data.length; i++) {
+            result.add(data[i][colNumber]);
+        }
+        return result;
+    }
+
+
 
     public static double getMinimalValue(double... values) {
         double result = Double.MAX_VALUE;

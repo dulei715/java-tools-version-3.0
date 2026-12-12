@@ -1,8 +1,10 @@
 package cn.edu.dll.struct.sketch;
 
+import cn.edu.dll.math.BasicCalculation;
 import cn.edu.dll.struct.pair.CombinePair;
 
 import java.util.List;
+import cn.edu.dll.basic.BasicArrayUtil;
 
 public class Sketch {
     protected int lineSize;
@@ -17,7 +19,21 @@ public class Sketch {
         this.lineSize = lineSize;
         this.width = width;
         this.countMatrix = new int[lineSize][width];
-        positionSketchHash = new SketchHash(lineSize, width, positionSeed);
-        valueSketchHash = new SketchHash(lineSize, 2, valueSeed);
+        this.positionSketchHash = new SketchHash(lineSize, width, positionSeed);
+        this.valueSketchHash = new SketchHash(lineSize, 2, valueSeed);
+    }
+
+    public void add(String value) {
+        int tempJ, tempValue;
+        for (int i = 0; i < lineSize; ++i) {
+            tempJ = this.positionSketchHash.hash(i, value);
+            tempValue = this.valueSketchHash.hash(i, value);
+            this.countMatrix[i][tempJ] += tempValue;
+        }
+    }
+
+    public Integer getResult(int colIndex) {
+        List<Integer> resultDataList = BasicArrayUtil.extractColArrayAsList(this.countMatrix, colIndex);
+        return BasicCalculation.getIntegerMedianPair(resultDataList).getValue();
     }
 }

@@ -1,5 +1,6 @@
 import cn.edu.dll.basic.BasicArrayUtil;
 import cn.edu.dll.basic.ValidationUtil;
+import cn.edu.dll.math.BasicCalculation;
 import cn.edu.dll.math.differential_privacy.ldp.consistent.Normalization;
 import cn.edu.dll.io.print.MyPrint;
 import org.junit.Test;
@@ -23,6 +24,14 @@ public class BasicTest {
         Integer dataA = 46;
         Integer dataB = 46;
         boolean result = ValidationUtil.requireNoMoreThan(dataA, dataB, "dataA needs to be no more than dataB!");
+        System.out.println(result);
+    }
+
+    @Test
+    public void getIntegerMedianPairTest() {
+        // 1, 2, 3, 3, 4, 4, 5, 7, 8, 9
+        List<Integer> dataList = Arrays.asList(4, 2, 3, 4, 5, 3, 7, 8, 9, 1);
+        Integer result = BasicCalculation.getIntegerMedianPair(dataList).getValue();
         System.out.println(result);
     }
 
