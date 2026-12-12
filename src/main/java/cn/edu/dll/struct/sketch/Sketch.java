@@ -7,6 +7,7 @@ import java.util.List;
 import cn.edu.dll.basic.BasicArrayUtil;
 
 public class Sketch {
+    public static final int[] valueArray = {-1, 1};
     protected int lineSize;
     protected int width;
 
@@ -24,11 +25,11 @@ public class Sketch {
     }
 
     public void add(String value) {
-        int tempJ, tempValue;
+        int tempJ, tempK;
         for (int i = 0; i < lineSize; ++i) {
             tempJ = this.positionSketchHash.hash(i, value);
-            tempValue = this.valueSketchHash.hash(i, value);
-            this.countMatrix[i][tempJ] += tempValue;
+            tempK = this.valueSketchHash.hash(i, value);
+            this.countMatrix[i][tempJ] += valueArray[tempK];
         }
     }
 
