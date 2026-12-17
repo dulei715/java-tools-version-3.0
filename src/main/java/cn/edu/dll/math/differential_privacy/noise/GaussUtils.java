@@ -5,11 +5,19 @@ import cn.edu.dll.basic.NumberUtil;
 import java.util.Random;
 
 public class GaussUtils {
-    private Random random = new Random();
+    private Random random;
 
 //    public GaussUtils(double sensitivity, double epsilon, double delta) {
 //        this.gaussDistribution = new Gaussian(0, Math.sqrt(2*Math.log(1/delta))*sensitivity/epsilon);
 //    }
+
+    public GaussUtils() {
+        this.random = new Random();
+    }
+
+    public GaussUtils(long seed) {
+        this.random = new Random(seed);
+    }
     public static double[] getGaussNoise(double sensitivity, double epsilon, double delta, int number){
         Random tempRandom = new Random();
         double standardVariance = Math.sqrt(2*Math.log(1/delta))*sensitivity/epsilon;
